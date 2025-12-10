@@ -1,0 +1,54 @@
+{% extends 'include/base.html' %}
+{% include "include/nav.html" %}
+
+{% block body %}
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">📂 Manage Categories</h2>
+
+    
+
+    <!-- Add New Category -->
+    <div class="card shadow-sm mb-4 p-3">
+        <form method="POST" action="{{ url_for('create_category') }}">
+            <div class="input-group">
+                <input type="text" class="form-control" name="name" placeholder="New Category" required>
+                <button class="btn btn-primary" type="submit">Add Category</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Existing Categories -->
+    <div class="card shadow-sm p-3">
+        <h5 class="fw-bold mb-3">Existing Categories</h5>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td>{{ cat.id }}</td>
+                    <td>{{ cat.name }}</td>
+                   <td>
+                        <a href="{{ url_for('edit_category', category_id=cat.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{{ url_for('delete_category', category_id=cat.id) }}" class="btn btn-sm btn-danger">Delete</a>
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+.table th, .table td {
+    vertical-align: middle;
+    text-align: center;
+}
+</style>
+{% endblock %}

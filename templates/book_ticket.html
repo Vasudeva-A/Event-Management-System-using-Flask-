@@ -1,0 +1,27 @@
+{% extends 'include/base.html' %}
+{% include 'include/nav.html' %}
+
+{% block body %}
+<div class="container mt-5">
+    <h2>Book Ticket for "{{ event.title }}"</h2>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label>Ticket Type</label>
+            <select name="ticket_type" class="form-select" required>
+                <option value="General">General</option>
+                <option value="VIP">VIP</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Quantity</label>
+            <input type="number" name="quantity" class="form-control" min="1" value="1" required>
+        </div>
+        <div class="mb-3">
+            <label>Price per Ticket</label>
+            <input type="number" name="price" class="form-control" step="0.01" value="0" required>
+        </div>
+        <button type="submit" class="btn btn-success">Book Ticket</button>
+    </form>
+</div>
+{% endblock %}

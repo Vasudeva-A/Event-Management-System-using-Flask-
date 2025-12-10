@@ -1,0 +1,81 @@
+{% extends 'include/base.html' %}
+{% include "include/nav.html" %}
+
+{% block body %}
+<div class="container mt-5">
+
+  <h2 class="text-center mb-5 fw-bold">Upcoming Events</h2>
+
+  <div class="row g-5">
+    {% for e in events %}
+      <div class="col-lg-4 col-md-6 col-sm-12">
+
+        <!-- Event Image -->
+        <a href="{{ url_for('event_detail', id=e.id) }}">
+          <img src="{{ url_for('static', filename=e.image) }}" alt="No Image" class="event-img w-100 rounded mb-3" />
+        </a>
+
+        <!-- Event Content -->
+        <div class="event-info text-start">
+          <!-- Title + Date -->
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="fw-bold mb-0">{{ e.title }}</h5>
+            <span class="badge bg-primary">{{ e.date.strftime('%d %b %Y') }}</span>
+          </div>
+
+          <!-- Category -->
+          <p class="mb-1 small text-muted">
+            Category: <strong>{{ e.category.name if e.category else 'None' }}</strong>
+          </p>
+
+          <!-- Description -->
+          <p class="preview small text-secondary mb-2">{{ e.description }}</p>
+
+          <!-- Location -->
+          <p class="mb-3 small text-muted">
+            <i class="bi bi-geo-alt-fill text-danger"></i> {{ e.location }}
+          </p>
+
+          <!-- Actions -->
+          <div class="d-flex justify-content-between">
+            {% if role == 'admin' %}
+              <a href="{{ url_for('update', id=e.id) }}" class="btn btn-outline-primary btn-sm">✎ Edit</a>
+              <a href="{{ url_for('delete', id=e.id) }}" class="btn btn-outline-danger btn-sm">🗙 Delete</a>
+            {% elif session.role != 'admin' %}
+              <a href="{{ url_for('book_ticket', event_id=e.id) }}" class="btn btn-success btn-sm ">✅ Book Ticket</a>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+/* Event Image */
+.event-img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.event-img:hover {
+  transform: scale(1.05);
+  filter: brightness(0.9);
+}
+
+/* Description Preview */
+.preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Spacing */
+.event-info {
+  padding: 0 5px;
+}
+</style>
+{% endblock %}

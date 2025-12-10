@@ -1,0 +1,67 @@
+{% extends 'include/base.html' %}
+{% include "include/nav.html" %}
+{% block body %}
+<div class="row justify-content-center mt-5">
+
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+        
+      <div class="card-body">
+
+        <h4 class="text-center mb-4">Create an event</h4>
+      <form action="{{ url_for('create') }}" method="post" enctype="multipart/form-data">
+  <div class="form-group">
+    <label>Title</label>
+    <input type="text" name="title" required class="form-control">
+  </div>
+<div class="form-group">
+    <label>Category</label>
+    <select name="category_id" class="form-select" required>
+        <option value="">Select Category</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+
+  <div class="form-group">
+    <label>Location</label>
+    <input type="text" name="location" required class="form-control">
+  </div> 
+
+  <div class="form-group">
+    <label>Description</label>
+    <textarea name="description" required class="form-control"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>Image</label>
+    <input type="file" name="image" required class="form-control">
+  </div>
+  <div class="form-group">
+  <label>Date</label>
+  <input type="date" name="date" required class="form-control">
+</div>
+<div class="form-group">
+  <label>Time</label>
+  <input type="time" name="time" required class="form-control">
+</div>
+<div class="form-group form-check">
+  <input type="checkbox" name="trending" class="form-check-input" id="trending">
+  <label class="form-check-label" for="trending">Trending</label>
+</div>
+
+
+
+  <button type="submit" class="btn btn-primary btn-block mt-3">Create Event</button>
+</form>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

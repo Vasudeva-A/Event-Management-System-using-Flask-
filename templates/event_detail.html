@@ -1,0 +1,112 @@
+{% extends 'include/base.html' %}
+{% include "include/nav.html" %}
+
+{% block body %}
+<div class="container-fluid px-0">
+
+  <!-- Hero Image -->
+  <div class="position-relative">
+    {% if event.image %}
+      <img src="{{ url_for('static', filename=event.image) }}" 
+           class="img-fluid w-100 hero-img" alt="{{ event.title }}">
+    {% else %}
+      <img src="{{ url_for('static', filename='default.jpg') }}" 
+           class="img-fluid w-100 hero-img" alt="No Image">
+    {% endif %}
+    <div class="hero-overlay d-flex flex-column justify-content-end p-4">
+      <h1 class="text-white fw-bold">{{ event.title |upper}}  </h1>
+      <p class="text-white mb-0">
+        <i class="bi bi-calendar-event-fill"></i> {{ event.date.strftime('%d %b %Y') }} |  &nbsp;
+        <i class="bi bi-clock-fill"></i> {{ event.time.strftime('%I:%M %p') }} |  &nbsp;
+        <i class="bi bi-geo-alt-fill"></i> {{ event.location }} | 
+      </p>
+    </div>
+
+    <!-- Admin Buttons -->
+    {% if role == 'admin' %}
+      <div class="position-absolute top-0 end-0 m-3 d-flex flex-column">
+        <a href="{{ url_for('update', id=event.id) }}" class="btn btn-primary mb-2" title="Edit Event">✎</a>
+        <a href="{{ url_for('delete', id=event.id) }}" class="btn btn-danger" title="Delete Event">🗙</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Main Content -->
+  <div class="container my-5">
+    <div class="row">
+      
+      <!-- Left Column: Description -->
+      <div class="col-lg-8 col-md-12">
+        <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+          <h3 class="fw-bold mb-3">About this Event</h3>
+          <p>{{ event.description }}</p>
+          <hr>
+          <p><strong>Category:</strong> {{ event.category.name if event.category else 'None' }}</p>
+        </div>
+      </div>
+
+      <!-- Right Column: Register / Info -->
+      <div class="col-lg-4 col-md-12">
+        <div class="sticky-top" style="top: 100px;">
+          <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+            <h4 class="fw-bold mb-3">Event Details</h4>
+            <ul class="list-unstyled mb-3">
+              <li><i class="bi bi-calendar-event-fill text-primary"></i> <strong>Date:</strong> {{ event.date.strftime('%d %b %Y') }}</li>
+              <li><i class="bi bi-clock-fill text-success"></i> <strong>Time:</strong> {{ event.time.strftime('%I:%M %p') }}</li>
+              <li><i class="bi bi-geo-alt-fill text-danger"></i> <strong>Location:</strong> {{ event.location }}</li>
+            </ul>
+
+            {% if is_registered %}
+              <a href="{{ url_for('cancel_registration', event_id=event.id) }}" 
+                 class="btn btn-danger btn-lg w-100 mb-2">❌ Cancel Registration</a>
+            {% else %}
+              <a href="{{ url_for('registration', event_id=event.id) }}" 
+                 class="btn btn-success btn-lg w-100 mb-2">✅ Register</a>
+            {% endif %}
+          </div>
+
+          <!-- Organizer Info Placeholder -->
+          <div class="card shadow-sm border-0 rounded-4 p-4">
+            <h5 class="fw-bold">Organizer</h5>
+            <p>Organizer Vasu</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+.hero-img {
+  height: 450px;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+.hero-overlay h1 {
+  font-size: 2.5rem;
+}
+.hero-overlay p {
+  font-size: 1.1rem;
+}
+
+.sticky-top {
+  top: 100px;
+}
+
+.card-body ul li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+.btn-lg {
+  font-size: 1.1rem;
+  border-radius: 10px;
+}
+</style>
+{% endblock %}
